@@ -1,8 +1,8 @@
 
-// Account class
 #include<bits/stdc++.h>
 using namespace std;
 
+// Account class
 class Account
 {
 // Private data members
@@ -45,12 +45,82 @@ public:
     {
         cout<<"Account Name: " << name <<endl;
         cout<<"Account Number: " << accountNumber <<endl;
-        cout<<"Account Balance: " << balance <<endl;
-
-
     }
     
-};
+    // Check Balance
+    void checkBalance()
+    {
+        cout<<"Account Balance: " << balance <<endl;
+    }
+
+     // Deposit Money
+    void depositMoney()
+    {
+        double depositAmount;
+
+        // Keep asking until valid numeric input is received
+        while(true)
+        {
+            cout << "Enter Deposit Amount: ";
+            cin >> depositAmount;
+
+            // Handle non-numeric input
+            if(cin.fail())
+            {
+                cin.clear(); // Reset input error state
+                cin.ignore(1000, '\n'); // Clear invalid input from buffer
+                cout << "Invalid Amount. Please try again.\n";
+            }
+            else{
+                break; // Exit loop after successful numeric input
+            }
+        }
+
+        // Accept only positive deposit amounts
+        if(depositAmount > 0)
+        {
+            balance += depositAmount; // Update account balance
+            cout << "Account Balance: " << balance << endl;
+        }
+        else{
+            cout << "Invalid Deposit Amount" << endl;
+        }
+    }
+
+    // Withdraw Money
+    void withdrawMoney()
+    {
+        double withdrawAmount;
+
+        // Validate numeric input
+        while(true)
+        {
+            cout << "Enter your Withdraw Amount: ";
+            cin >> withdrawAmount;
+
+            if(cin.fail())
+            {
+                cin.clear(); // Reset input error state
+                cin.ignore(1000, '\n'); // Discard invalid input
+                cout << "Invalid Amount. Please try again.\n";
+            }
+            else{
+                break;
+            }
+        }
+
+        // Ensure amount is positive and does not exceed balance
+        if(0 < withdrawAmount && withdrawAmount <= balance)
+        {
+            balance -= withdrawAmount; // Deduct amount from balance
+            cout << "Account Balance: " << balance << endl;
+        }
+        else{
+            cout << "Withdrawal rejected" << endl;
+        }
+    }
+
+};  
 
 int main()
 {
@@ -70,14 +140,15 @@ int main()
     {
         // Display account details if login is successful
         obj1.display();
+        obj1.depositMoney();
+        obj1.withdrawMoney();
     }
     else
     {
         // Display error message if login fails
-        cout<<"Access Invalid Account Number"<< endl;
+        cout<<"Invalid Account Number or PIN"<< endl;
     }
     
 
-    
  return 0;
 }
