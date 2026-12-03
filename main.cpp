@@ -139,10 +139,43 @@ int main()
     // Check login status
     if (obj1.login(accno, pin))
     {
-        // Display account details if login is successful
-        obj1.display();
-        obj1.depositMoney();
-        obj1.withdrawMoney();
+        // Menu
+        int choice;
+        do
+        {
+            cout<<"========== VaultX ATM =========="<<endl;
+            cout<<"1. Check Balance"<< endl;
+            cout<<"2. Deposit Money"<< endl;
+            cout<<"3. Withdraw Money"<< endl;
+            cout<<"4. Account Information"<<endl;
+            cout<<"5. Exit"<< endl;
+            cout<<"================================"<<endl;
+            cout<<"Enter your choice: ";
+            cin>> choice;
+            switch(choice)
+            {
+            case 1:
+                obj1.checkBalance();
+                break;
+
+            case 2:
+                obj1.depositMoney();
+                break;
+            case 3:
+                obj1.withdrawMoney();
+                break;
+            case 4:
+                obj1.display();
+                break;
+            case 5:
+                cout << "Thank you for banking with VaultX!" << endl;
+                break;
+            default:
+                cout << "Invalid Choice! Please try again." << endl;
+                break;
+         
+            }
+        }while(choice != 5);
     }
     else
     {
