@@ -133,11 +133,23 @@ int main()
     // Take login credentials from user
     int accno;
     int pin;
-    cout<<"Enter your Account number: "; cin>> accno;
-    cout<<"Enter your Account Pin: "; cin>> pin;
+    int attempts = 0;
+    bool isLoggedIn = false;
+    while(attempts < 3 && !isLoggedIn){
+        cout<<"Enter your Account number: "; cin>> accno;
+        cout<<"Enter your Account Pin: "; cin>> pin;
+        if(obj1.login(accno,pin))
+        {
+            isLoggedIn = true;
+        }
+        else{
+            cout << "Invalid Account Number or PIN. Try again.\n";
+        }
+        attempts ++;
+    }
 
     // Check login status
-    if (obj1.login(accno, pin))
+    if (isLoggedIn)
     {
         // Menu
         int choice;
@@ -166,7 +178,7 @@ int main()
                   break;
                 }
             }
-            
+
             switch(choice)
             {
             case 1:
@@ -195,7 +207,7 @@ int main()
     else
     {
         // Display error message if login fails
-        cout<<"Invalid Account Number or PIN"<< endl;
+        cout << "Access Denied! Maximum attempts reached.\n";
     }
     
 
