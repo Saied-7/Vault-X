@@ -150,8 +150,23 @@ int main()
             cout<<"4. Account Information"<<endl;
             cout<<"5. Exit"<< endl;
             cout<<"================================"<<endl;
+
+            while(true)
+            {
             cout<<"Enter your choice: ";
             cin>> choice;
+                if(cin.fail())
+                 {
+                    cin.clear();
+                    cin.ignore(1000, '\n'); // Clear invalid input from buffer
+                    cout << "Invalid Choice.\n";
+                }
+                else
+                {
+                  break;
+                }
+            }
+            
             switch(choice)
             {
             case 1:
