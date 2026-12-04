@@ -29,16 +29,7 @@ public:
     bool login(int accNo, int userPin)
     {
         // Check if account number and PIN match
-        if(accNo == accountNumber && userPin == pin)
-        {
-            // Login successful
-            return true;
-        }
-        else
-        {
-            // Login failed
-            return false;
-        }
+        return accNo == accountNumber && userPin == pin;
     }
 
     // Display account information
@@ -123,38 +114,11 @@ public:
 
 };  
 
-int main()
+// ATM Menu Function
+void atmMenu(Account &account)
 {
-    // Create account object
-    Account obj1(1001,"saiyed",1234,5000);
-
-
-
-    // Take login credentials from user
-    int accno;
-    int pin;
-    int attempts = 0;
-    bool isLoggedIn = false;
-
-    // Allow a maximum of three login attempts
-    while(attempts < 3 && !isLoggedIn){
-        cout<<"Enter your Account number: "; cin>> accno;
-        cout<<"Enter your Account Pin: "; cin>> pin;
-        if(obj1.login(accno,pin))
-        {
-            isLoggedIn = true;
-        }
-        else{
-            cout << "Invalid Account Number or PIN. Try again.\n";
-        }
-        attempts ++;
-    }
-
-    // Check login status
-    if (isLoggedIn)
-    {
-        // Menu
-        int choice;
+    // Menu
+        int menuChoice;
         do
         {
             cout<<"========== VaultX ATM =========="<<endl;
@@ -168,8 +132,8 @@ int main()
             // Validate numeric input and handle invalid menu choices
             while(true)
             {
-            cout<<"Enter your choice: ";
-            cin>> choice;
+                cout<<"Enter your choice: ";
+                cin>> menuChoice;
                 if(cin.fail())
                  {
                     cin.clear();
@@ -183,20 +147,20 @@ int main()
             }
 
             // Execute the selected banking operation
-            switch(choice)
+            switch(menuChoice)
             {
             case 1:
-                obj1.checkBalance();
+                account.checkBalance();
                 break;
 
             case 2:
-                obj1.depositMoney();
+                account.depositMoney();
                 break;
             case 3:
-                obj1.withdrawMoney();
+                account.withdrawMoney();
                 break;
             case 4:
-                obj1.display();
+                account.display();
                 break;
             case 5:
                 cout << "Thank you for banking with VaultX!" << endl;
@@ -206,7 +170,71 @@ int main()
                 break;
          
             }
-        }while(choice != 5);
+        }while(menuChoice != 5);
+}
+
+int main()
+{
+    // Create account object
+    Account obj1(1001,"Mohammad Saidul Hoque",1234,5000);
+
+    // Take login credentials from user
+    int inputAccountNumber;
+    int inputPin;
+    int attempts = 0;
+    bool isLoggedIn = false;
+
+    // Allow a maximum of three login attempts
+    while(attempts < 3 && !isLoggedIn){
+
+        while(true)
+        {
+            cout << "Enter your Account Number: ";
+            cin >> inputAccountNumber;
+
+            if(cin.fail())
+            {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Invalid Account Number. Try again.\n";
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        while(true)
+        {
+            cout << "Enter your Account PIN: ";
+            cin >> inputPin;
+
+            if(cin.fail())
+            {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Invalid PIN. Try again.\n";
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        if(obj1.login(inputAccountNumber,inputPin))
+        {
+            isLoggedIn = true;
+        }
+        else{
+            cout << "Invalid Account Number or PIN. Try again.\n";
+        }
+        attempts ++;
+    }
+
+    // Check login status
+    if (isLoggedIn)
+    {
+        atmMenu(obj1);
     }
     else
     {
