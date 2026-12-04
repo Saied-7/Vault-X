@@ -135,6 +135,8 @@ int main()
     int pin;
     int attempts = 0;
     bool isLoggedIn = false;
+
+    // Allow a maximum of three login attempts
     while(attempts < 3 && !isLoggedIn){
         cout<<"Enter your Account number: "; cin>> accno;
         cout<<"Enter your Account Pin: "; cin>> pin;
@@ -163,6 +165,7 @@ int main()
             cout<<"5. Exit"<< endl;
             cout<<"================================"<<endl;
 
+            // Validate numeric input and handle invalid menu choices
             while(true)
             {
             cout<<"Enter your choice: ";
@@ -179,6 +182,7 @@ int main()
                 }
             }
 
+            // Execute the selected banking operation
             switch(choice)
             {
             case 1:
@@ -206,7 +210,7 @@ int main()
     }
     else
     {
-        // Display error message if login fails
+        // Deny access after all login attempts fail
         cout << "Access Denied! Maximum attempts reached.\n";
     }
     
